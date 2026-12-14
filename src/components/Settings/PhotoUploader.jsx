@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Camera, Pencil } from "lucide-react";
 import { Button } from "../ui";
 import "./PhotoUploader.css";
+import { ImageUploader } from "./UploadThing";
 
 const MAX_SIZE = 2 * 1024 * 1024; // 2MB in bytes
 const ALLOWED_TYPES = ["image/jpeg", "image/png"];
@@ -52,14 +53,15 @@ export default function PhotoUploader({ name = "", photo, onChange }) {
           </div>
         )}
 
-        <button
+        {/* <button
           type="button"
           className="photo__edit"
           aria-label="Change photo"
           onClick={openPicker}
         >
           <Pencil size={18} />
-        </button>
+        </button> */}
+        <ImageUploader />
       </div>
 
       <Button type="button" variant="outline" onClick={openPicker}>
